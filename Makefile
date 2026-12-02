@@ -1,19 +1,19 @@
 # Generate summary table
-results.txt : isles.dat abyss.dat last.dat
-	python3 testzipf.py $^ > $@ 
+results.txt : testzipf.py isles.dat abyss.dat last.dat
+	python3 $^ > $@ 
 
 # Count words
 .PHONY : dats
 dats : isles.dat abyss.dat last.dat
 
-isles.dat : books/isles.txt
-	python3 countwords.py $< $@ 
+isles.dat : countwords.py books/isles.txt
+	python3 $^ $@ 
 
-abyss.dat : books/abyss.txt
-	python3 countwords.py $< $@
+abyss.dat : countwords.py books/abyss.txt
+	python3 $^ $@
 
-last.dat : books/last.txt
-	python3 countwords.py $< $@ 
+last.dat : countwords.py books/last.txt
+	python3 $^ $@ 
 
 # Clean output files
 .PHONY : clean
