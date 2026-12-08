@@ -6,13 +6,7 @@ results.txt : testzipf.py isles.dat abyss.dat last.dat
 .PHONY : dats
 dats : isles.dat abyss.dat last.dat
 
-isles.dat : countwords.py books/isles.txt
-	python3 $^ $@ 
-
-abyss.dat : countwords.py books/abyss.txt
-	python3 $^ $@
-
-last.dat : countwords.py books/last.txt
+%.dat : countwords.py books/%.txt
 	python3 $^ $@ 
 
 # Clean output files
