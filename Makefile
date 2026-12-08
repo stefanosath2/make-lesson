@@ -1,6 +1,9 @@
 include config.mk
 
 # Generate summary table
+.PHONY : results
+results : results.txt
+
 results.txt : $(ZIPF_SRC) isles.dat abyss.dat last.dat
 	$(LANGUAGE) $^ > $@ 
 
